@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0e10">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="خزنة كلاس دينت">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>خزنة كلاس دينت</title>
+<style>
+:root{
+  --bg:#0e0e10; --panel:#16161a; --panel2:#1c1c21; --panel3:#22222a;
+  --line:#2b2b33; --gold:#c9a24a; --gold2:#e6c77a; --goldsoft:rgba(201,162,74,.14);
+  --text:#f3efe7; --muted:#9c968b; --green:#43bf85; --red:#e5645c; --blue:#6aa9e0;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"Noto Kufi Arabic","Cairo","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.5; padding-bottom:calc(78px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+#hdr{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:14px 16px 12px; background:rgba(14,14,16,.92);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 0 12px rgba(201,162,74,.6);flex:none}
+.bt{font-weight:700; font-size:16px; letter-spacing:.2px}
+.bs{font-size:11.5px; color:var(--muted); margin-top:1px}
+.iconbtn{
+  background:var(--panel2); border:1px solid var(--line); color:var(--text);
+  width:38px;height:38px;border-radius:12px; display:grid; place-items:center; padding:0; flex:none;
+}
+main{padding:14px 14px 4px; max-width:640px; margin:0 auto}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:14px; margin:0 0 12px}
+.card.tight{padding:12px}
+.card-h{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px}
+.card-h h2{margin:0; font-size:14px; font-weight:700; color:var(--text)}
+.card-h .sub{font-size:11.5px; color:var(--muted)}
+.kpis{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px}
+.kpi{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:13px}
+.kpi .k{font-size:11.5px; color:var(--muted); margin-bottom:4px}
+.kpi .v{font-size:19px; font-weight:700; font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:11px; color:var(--muted); font-weight:400}
+.kpi.gold{background:linear-gradient(160deg,rgba(201,162,74,.18),rgba(201,162,74,.04)); border-color:rgba(201,162,74,.4)}
+.kpi.gold .v{color:var(--gold2)}
+.datebar{display:flex; align-items:center; gap:8px; margin-bottom:12px}
+.datebar .dmid{flex:1; text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:7px 10px}
+.datebar .dmid .dw{font-size:11px; color:var(--muted)}
+.datebar .dmid{position:relative}
+.datebar .dmid .dd{font-size:15px; font-weight:700; margin-top:1px}
+.datebar input[type=date],.datebar input[type=month]{
+  position:absolute; inset:0; width:100%; height:100%; opacity:0; border:0; padding:0; margin:0;
+  font-size:16px; cursor:pointer;
+}
+.tw{overflow-x:auto; -webkit-overflow-scrolling:touch}
+.tw table{min-width:100%}
+.rv,.kpi .v,.hero .val{font-variant-numeric:tabular-nums}
+.datebar .navbtn{
+  background:var(--panel2); border:1px solid var(--line); color:var(--text); font-family:inherit;
+  font-size:12.5px; padding:0 12px; height:44px; border-radius:12px; flex:none;
+}
+.mrow{display:flex; align-items:center; gap:10px; background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-bottom:8px}
+.mrow .mn{flex:1; min-width:0}
+.mrow .mn b{display:block; font-size:13.5px; font-weight:600}
+.mrow .mn span{font-size:11px; color:var(--muted)}
+.mrow .mv{font-weight:700; font-variant-numeric:tabular-nums; font-size:15px}
+.addbtn{
+  width:34px;height:34px;border-radius:11px; flex:none; display:grid; place-items:center;
+  background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1a1408; border:0;
+  font-size:21px; line-height:1; font-weight:700; padding:0 0 2px;
+}
+.btn{
+  font-family:inherit; font-size:14px; font-weight:600; border-radius:13px; padding:12px 16px;
+  border:1px solid var(--line); background:var(--panel2); color:var(--text); display:inline-flex;
+  align-items:center; justify-content:center; gap:8px;
+}
+.btn.block{width:100%}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#1a1408; border-color:transparent}
+.btn.danger{background:rgba(229,100,92,.14); color:#ff9b95; border-color:rgba(229,100,92,.4)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:8px 12px; font-size:12.5px; border-radius:11px}
+.list{display:flex; flex-direction:column}
+.row{display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .rl{flex:1; min-width:0}
+.row .rl b{display:block; font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.row .rl span{font-size:11.5px; color:var(--muted)}
+.row .rv{font-weight:700; font-variant-numeric:tabular-nums; font-size:14px; white-space:nowrap}
+.row .rv.neg{color:var(--red)}
+.row .rv.pos{color:var(--green)}
+.del{background:transparent;border:0;color:var(--muted);font-size:17px;padding:6px 4px;line-height:1}
+.empty{color:var(--muted); font-size:13px; text-align:center; padding:14px 0}
+table{width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums}
+th,td{padding:8px 5px; text-align:start; border-bottom:1px solid var(--line); white-space:nowrap}
+th{color:var(--muted); font-weight:600; font-size:11.5px}
+tfoot td{border-bottom:0; font-weight:700; padding-top:10px}
+td.num,th.num{text-align:end}
+.neg{color:var(--red)} .pos{color:var(--green)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.chip{font-size:11.5px; padding:4px 9px; border-radius:999px; background:var(--panel3); color:var(--muted); border:1px solid var(--line)}
+.chip b{color:var(--text); font-weight:600}
+.field{margin-bottom:12px}
+.field label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%; background:var(--panel3); border:1px solid var(--line); color:var(--text);
+  font-family:inherit; font-size:16px; padding:12px; border-radius:13px; outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field .hint{font-size:11px; color:var(--muted); margin-top:5px}
+.err{color:#ff9b95; font-size:12.5px; margin:2px 0 8px; min-height:1px}
+.seg{display:flex; gap:6px; background:var(--panel3); border:1px solid var(--line); border-radius:13px; padding:4px}
+.seg button{flex:1; background:transparent; border:0; color:var(--muted); font-family:inherit; font-size:12.5px; padding:9px 4px; border-radius:10px}
+.seg button.on{background:var(--goldsoft); color:var(--gold2); font-weight:700}
+#tabs{
+  position:fixed; bottom:0; left:0; right:0; z-index:30; display:flex; gap:2px;
+  background:rgba(16,16,19,.96); backdrop-filter:blur(12px); border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+.tab{
+  flex:1; background:transparent; border:0; color:var(--muted); font-family:inherit;
+  display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 2px; border-radius:12px;
+}
+.tab svg{width:21px;height:21px}
+.tab span{font-size:10.5px}
+.tab.on{color:var(--gold2); background:var(--goldsoft)}
+.sheetwrap{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end}
+.sheetback{position:absolute; inset:0; background:rgba(0,0,0,.62)}
+.sheet{
+  position:relative; width:100%; max-width:640px; margin:0 auto; background:var(--panel);
+  border:1px solid var(--line); border-bottom:0; border-radius:22px 22px 0 0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom)); max-height:90vh; overflow:auto;
+  animation:up .18s ease-out;
+}
+@keyframes up{from{transform:translateY(18px); opacity:.6}to{transform:none; opacity:1}}
+.shead{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px}
+.shead h2{margin:0; font-size:16px}
+.shead .x{background:transparent;border:0;color:var(--muted);font-size:18px;padding:4px 8px}
+.sfoot{display:flex; gap:10px; margin-top:6px}
+.sfoot .btn{flex:1}
+#toast{
+  position:fixed; bottom:calc(90px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+  background:var(--panel3); color:var(--text); border:1px solid var(--line); border-radius:999px;
+  padding:10px 18px; font-size:13px; z-index:90; opacity:0; pointer-events:none; transition:opacity .18s;
+  max-width:86vw; text-align:center;
+}
+#toast.on{opacity:1}
+.warnbar{background:rgba(229,100,92,.12); border:1px solid rgba(229,100,92,.4); color:#ffb3ae; font-size:12.5px; border-radius:14px; padding:10px 12px; margin-bottom:12px}
+.note{font-size:11.5px; color:var(--muted); line-height:1.7}
+#lock{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 80% at 50% 0%,#1a1712 0%,#0e0e10 55%);display:flex;flex-direction:column;justify-content:center;padding:26px;max-width:640px;margin:0 auto}
+#lock .lk-top{text-align:center;margin-bottom:24px}
+#lock .lk-dot{width:44px;height:44px;border-radius:14px;margin:0 auto 14px;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 0 24px rgba(201,162,74,.35)}
+#lock .lk-title{font-size:19px;font-weight:700}
+#lock .lk-sub{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+#lock .lk-input{width:100%;text-align:center;letter-spacing:12px;font-size:24px;font-weight:700;background:var(--panel3);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:14px 18px 14px 6px;font-family:inherit;margin-bottom:10px;outline:none}
+#lock .lk-input:focus{border-color:var(--gold)}
+#lock .lk-err{color:#ff9b95;font-size:12.5px;text-align:center;min-height:20px;margin-bottom:6px}
+#lock .lk-forgot{background:transparent;border:0;color:var(--muted);font-family:inherit;font-size:12.5px;text-decoration:underline;margin-top:16px}
+.big{font-size:26px; font-weight:700; font-variant-numeric:tabular-nums}
+.hero{display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.hero .lab{font-size:12px; color:var(--muted)}
+.hero .val{font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--gold2)}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <div class="bt" id="hdrtitle">خزنة كلاس دينت</div>
+      <div class="bs" id="hdrsub">المدير</div>
+    </div>
+  </div>
+  <button class="iconbtn" data-act="tab" data-tab="set" aria-label="الإعدادات">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg>
+  </button>
+</header>
+<main id="view"></main>
+<nav id="tabs">
+  <button class="tab" id="tab-today" data-act="tab" data-tab="today">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.6 12 3.5l9 7.1"/><path d="M5.5 9.6V20.5h13V9.6"/></svg>
+    <span>اليوم</span>
+  </button>
+  <button class="tab" id="tab-exp" data-act="tab" data-tab="exp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v13"/><path d="m6.5 12 5.5 5 5.5-5"/><path d="M4 21h16"/></svg>
+    <span>مصاريف</span>
+  </button>
+  <button class="tab" id="tab-hand" data-act="tab" data-tab="hand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="m10.5 6.5-5.5 5.5 5.5 5.5"/><path d="M20 6v12"/></svg>
+    <span>تسليم</span>
+  </button>
+  <button class="tab" id="tab-close" data-act="tab" data-tab="close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 12h7M8.5 16h3.5"/></svg>
+    <span>تقفيل</span>
+  </button>
+  <button class="tab" id="tab-rep" data-act="tab" data-tab="rep">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M9.5 20V4M15 20v-6M20.5 20V8"/></svg>
+    <span>تقارير</span>
+  </button>
+</nav>
+<div id="toast"></div>
+<script>
+/*==CORE-START==*/
+"use strict";
+var KEY = "cdt_manager_v1";
+var METHODS = [
+  { k: "cash",     n: "كاش",       d: "الدرج" },
+  { k: "wallet",   n: "محفظة",     d: "فودافون كاش" },
+  { k: "instapay", n: "إنستاباي",  d: "تحويل بنكي" },
+  { k: "visa",     n: "فيزا",      d: "ماكينة / أونلاين" }
+];
+var CATS = ["مستلزمات", "مرتبات", "إيجار", "كهرباء ومياه", "نظافة", "صيانة", "مواصلات", "دعاية وإعلان", "أخرى"];
+var DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+var MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+function blank() {
+  return {
+    v: 1,
+    settings: { clinic: "كلاس دينت", owner: "محمود", manager: "", openingCash: 0 },
+    receipts: [], expenses: [], handovers: [], closings: []
+  };
+}
+function r2(n) { n = +n || 0; return Math.round((n + (n >= 0 ? 1e-9 : -1e-9)) * 100) / 100; }
+function sumOf(list, f) { var s = 0; for (var i = 0; i < list.length; i++) { if (!f || f(list[i])) s += +list[i].amount || 0; } return r2(s); }
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function isoOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function todayISO() { return isoOf(new Date()); }
+function fmtD(iso) { if (!iso) return ""; var p = String(iso).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+function arDate(iso) {
+  if (!iso) return "";
+  var p = String(iso).split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+  return DAYS[d.getDay()] + " " + fmtD(iso);
+}
+function weekdayOf(iso) {
+  if (!iso) return "";
+  var p = String(iso).split("-");
+  return DAYS[new Date(+p[0], +p[1] - 1, +p[2]).getDay()];
+}
+function arMonth(ym) {
+  if (!ym) return "";
+  var p = String(ym).split("-");
+  return MONTHS[+p[1] - 1] + " " + p[0];
+}
+function addDays(iso, n) {
+  var p = String(iso).split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]);
+  d.setDate(d.getDate() + n); return isoOf(d);
+}
+function toISO(text) {
+  var s = String(text == null ? "" : text).trim();
+  if (/^\d{5}(\.\d+)?$/.test(s)) {
+    var serial = parseFloat(s);
+    if (serial > 20000 && serial < 80000) {
+      var dd = new Date(Date.UTC(1899, 11, 30) + Math.round(serial) * 86400000);
+      return dd.getUTCFullYear() + "-" + pad2(dd.getUTCMonth() + 1) + "-" + pad2(dd.getUTCDate());
+    }
+  }
+  var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return m[1] + "-" + pad2(+m[2]) + "-" + pad2(+m[3]);
+  m = s.match(/^(\d{1,2})[\/\.\-](\d{1,2})[\/\.\-](\d{2,4})$/);
+  if (m) {
+    var y = +m[3] < 100 ? 2000 + +m[3] : +m[3];
+    return y + "-" + pad2(+m[2]) + "-" + pad2(+m[1]);
+  }
+  return "";
+}
+function num(v) {
+  if (v == null) return NaN;
+  var s = String(v)
+    .replace(/[٠-٩]/g, function (c) { return "٠١٢٣٤٥٦٧٨٩".indexOf(c); })
+    .replace(/[۰-۹]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); })
+    .replace(/[,٬\s]/g, "")
+    .replace(/[^\d.\-]/g, "");
+  if (!s) return NaN;
+  var n = parseFloat(s);
+  return isFinite(n) ? r2(n) : NaN;
+}
+function money(n) {
+  var v = Math.abs(+n || 0);
+  var s = (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, "");
+  var parts = s.split("."), out = "";
+  for (var i = 0; i < parts[0].length; i++) {
+    var idx = parts[0].length - i;
+    out += parts[0][i];
+    if (idx > 1 && idx % 3 === 1) out += ",";
+  }
+  return out + (parts[1] ? "." + parts[1] : "");
+}
+function moneyS(n) {
+  var v = +n || 0, body = money(Math.abs(v));
+  return (v < 0 ? "\u2066\u2212" + body + "\u2069" : body) + "\u00a0ج.م";
+}
+function mName(k) { for (var i = 0; i < METHODS.length; i++) if (METHODS[i].k === k) return METHODS[i].n; return k; }
+function mKey(name) {
+  var s = String(name || "").trim();
+  for (var i = 0; i < METHODS.length; i++) if (METHODS[i].n === s || METHODS[i].k === s) return METHODS[i].k;
+  if (/كاش|نقد|cash/.test(s)) return "cash";
+  if (/محفظ|wallet|فودافون/.test(s)) return "wallet";
+  if (/انستا|إنستا|insta/.test(s)) return "instapay";
+  if (/فيزا|visa|كارت/.test(s)) return "visa";
+  return "cash";
+}
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+function totalsByMethod(list) {
+  var o = {}; METHODS.forEach(function (m) { o[m.k] = 0; });
+  list.forEach(function (x) { if (o[x.method] != null) o[x.method] = r2(o[x.method] + (+x.amount || 0)); });
+  return o;
+}
+function balances() {
+  var b = {}; METHODS.forEach(function (m) { b[m.k] = 0; });
+  S.receipts.forEach(function (x) { if (b[x.method] != null) b[x.method] += +x.amount || 0; });
+  S.expenses.forEach(function (x) { if (b[x.method] != null) b[x.method] -= +x.amount || 0; });
+  S.handovers.forEach(function (x) { if (b[x.method] != null) b[x.method] -= +x.amount || 0; });
+  METHODS.forEach(function (m) { b[m.k] = r2(b[m.k]); });
+  return b;
+}
+function balanceTotal() { var b = balances(), t = 0; METHODS.forEach(function (m) { t += b[m.k]; }); return r2(t); }
+function onDate(list, iso) { return list.filter(function (x) { return x.date === iso; }); }
+function expectedCashOn(iso) {
+  var c = +((S.settings && S.settings.openingCash) || 0);
+  S.receipts.forEach(function (x) { if (x.method === "cash" && x.date <= iso) c += +x.amount || 0; });
+  S.expenses.forEach(function (x) { if (x.method === "cash" && x.date <= iso) c -= +x.amount || 0; });
+  S.handovers.forEach(function (x) { if (x.method === "cash" && x.date <= iso) c -= +x.amount || 0; });
+  return r2(c);
+}
+function closingOf(iso) { for (var i = 0; i < S.closings.length; i++) if (S.closings[i].date === iso) return S.closings[i]; return null; }
+function monthStats(ym) {
+  var inM = function (x) { return x.date && x.date.slice(0, 7) === ym; };
+  var rec = {}, exp = {}, hand = {};
+  METHODS.forEach(function (m) { rec[m.k] = 0; exp[m.k] = 0; hand[m.k] = 0; });
+  S.receipts.forEach(function (x) { if (inM(x) && rec[x.method] != null) rec[x.method] += +x.amount || 0; });
+  S.expenses.forEach(function (x) { if (inM(x) && exp[x.method] != null) exp[x.method] += +x.amount || 0; });
+  S.handovers.forEach(function (x) { if (inM(x) && hand[x.method] != null) hand[x.method] += +x.amount || 0; });
+  var t = { rec: 0, exp: 0, hand: 0 };
+  METHODS.forEach(function (m) { rec[m.k] = r2(rec[m.k]); exp[m.k] = r2(exp[m.k]); hand[m.k] = r2(hand[m.k]); t.rec += rec[m.k]; t.exp += exp[m.k]; t.hand += hand[m.k]; });
+  t.rec = r2(t.rec); t.exp = r2(t.exp); t.hand = r2(t.hand); t.net = r2(t.rec - t.exp - t.hand);
+  return { rec: rec, exp: exp, hand: hand, t: t };
+}
+function monthDays(ym) {
+  var map = {};
+  var add = function (x) {
+    if (!x.date || x.date.slice(0, 7) !== ym) return;
+    var d = map[x.date] || (map[x.date] = { date: x.date, rec: 0, exp: 0, hand: 0 });
+    return d;
+  };
+  S.receipts.forEach(function (x) { var d = add(x); if (d) d.rec = r2(d.rec + (+x.amount || 0)); });
+  S.expenses.forEach(function (x) { var d = add(x); if (d) d.exp = r2(d.exp + (+x.amount || 0)); });
+  S.handovers.forEach(function (x) { var d = add(x); if (d) d.hand = r2(d.hand + (+x.amount || 0)); });
+  return Object.keys(map).sort().reverse().map(function (k) { return map[k]; });
+}
+function monthsWithData() {
+  var set = {};
+  [].concat(S.receipts, S.expenses, S.handovers, S.closings).forEach(function (x) { if (x.date) set[x.date.slice(0, 7)] = 1; });
+  return Object.keys(set).sort();
+}
+
+/* ---------- xlsx writer (no dependencies) ---------- */
+var CRC_TABLE = (function () {
+  var t = new Int32Array(256);
+  for (var n = 0; n < 256; n++) {
+    var c = n;
+    for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c;
+  }
+  return t;
+})();
+function crc32(buf) {
+  var c = -1;
+  for (var i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ -1) >>> 0;
+}
+function zipStore(files) {
+  var enc = new TextEncoder(), parts = [], central = [], offset = 0;
+  files.forEach(function (f) {
+    var nameBytes = enc.encode(f.name), data = f.data, crc = crc32(data);
+    var lh = new Uint8Array(30 + nameBytes.length), dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0, true);
+    dv.setUint16(8, 0, true); dv.setUint16(10, 0, true); dv.setUint16(12, 0x21, true);
+    dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+    dv.setUint16(26, nameBytes.length, true); dv.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+    parts.push(lh, data);
+    var cd = new Uint8Array(46 + nameBytes.length), dv2 = new DataView(cd.buffer);
+    dv2.setUint32(0, 0x02014b50, true); dv2.setUint16(4, 20, true); dv2.setUint16(6, 20, true);
+    dv2.setUint16(8, 0, true); dv2.setUint16(10, 0, true); dv2.setUint16(12, 0, true);
+    dv2.setUint16(14, 0x21, true); dv2.setUint32(16, crc, true);
+    dv2.setUint32(20, data.length, true); dv2.setUint32(24, data.length, true);
+    dv2.setUint16(28, nameBytes.length, true); dv2.setUint16(30, 0, true);
+    dv2.setUint16(32, 0, true); dv2.setUint16(34, 0, true); dv2.setUint16(36, 0, true);
+    dv2.setUint32(38, 0, true); dv2.setUint32(42, offset, true);
+    cd.set(nameBytes, 46);
+    central.push(cd);
+    offset += lh.length + data.length;
+  });
+  var cdSize = 0;
+  central.forEach(function (c) { cdSize += c.length; });
+  var eocd = new Uint8Array(22), dv3 = new DataView(eocd.buffer);
+  dv3.setUint32(0, 0x06054b50, true); dv3.setUint16(4, 0, true); dv3.setUint16(6, 0, true);
+  dv3.setUint16(8, central.length, true); dv3.setUint16(10, central.length, true);
+  dv3.setUint32(12, cdSize, true); dv3.setUint32(16, offset, true); dv3.setUint16(20, 0, true);
+  var all = parts.concat(central, [eocd]), total = 0;
+  all.forEach(function (p) { total += p.length; });
+  var out = new Uint8Array(total), pos = 0;
+  all.forEach(function (p) { out.set(p, pos); pos += p.length; });
+  return out;
+}
+function escXml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&apos;")
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "");
+}
+function colName(n) {
+  var s = "";
+  while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+function colIndex(letters) {
+  var n = 0;
+  for (var i = 0; i < letters.length; i++) n = n * 26 + (letters.charCodeAt(i) - 64);
+  return n - 1;
+}
+function sheetXml(rows) {
+  var width = 1;
+  rows.forEach(function (r) { if (r.length > width) width = r.length; });
+  var cols = "";
+  for (var i = 1; i <= width; i++) cols += '<col min="' + i + '" max="' + i + '" width="' + (i === 1 ? 15 : 17) + '" customWidth="1"/>';
+  var data = "";
+  rows.forEach(function (row, ri) {
+    data += '<row r="' + (ri + 1) + '">';
+    for (var ci = 0; ci < row.length; ci++) {
+      var val = row[ci], ref = colName(ci + 1) + (ri + 1), st = ri === 0 ? ' s="1"' : "";
+      if (typeof val === "number" && isFinite(val)) {
+        data += '<c r="' + ref + '"' + st + '><v>' + val + "</v></c>";
+      } else {
+        data += '<c r="' + ref + '"' + st + ' t="inlineStr"><is><t xml:space="preserve">' + escXml(val) + "</t></is></c>";
+      }
+    }
+    data += "</row>";
+  });
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>' +
+    "<cols>" + cols + "</cols><sheetData>" + data + "</sheetData></worksheet>";
+}
+function buildXlsx(sheets) {
+  var enc = new TextEncoder();
+  var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>';
+  var wbSheets = "", wbRels = "";
+  sheets.forEach(function (s, i) {
+    ct += '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+    wbSheets += '<sheet name="' + escXml(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+    wbRels += '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+  });
+  ct += "</Types>";
+  var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    "<sheets>" + wbSheets + "</sheets></workbook>";
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+    '<borders count="1"><border/></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
+    '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var files = [
+    { name: "[Content_Types].xml", data: enc.encode(ct) },
+    { name: "_rels/.rels", data: enc.encode(rels) },
+    { name: "xl/workbook.xml", data: enc.encode(wb) },
+    { name: "xl/_rels/workbook.xml.rels", data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + wbRels + '<Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>') },
+    { name: "xl/styles.xml", data: enc.encode(styles) }
+  ];
+  sheets.forEach(function (s, i) { files.push({ name: "xl/worksheets/sheet" + (i + 1) + ".xml", data: enc.encode(sheetXml(s.rows)) }); });
+  return zipStore(files);
+}
+function byDateAsc(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }
+function workbookSheets() {
+  var rec = [["التاريخ", "طريقة الدفع", "المبلغ", "ملاحظة"]];
+  S.receipts.slice().sort(byDateAsc).forEach(function (x) { rec.push([fmtD(x.date), mName(x.method), r2(x.amount), x.note || ""]); });
+  var exp = [["التاريخ", "البند", "المبلغ", "طريقة الدفع", "ملاحظة"]];
+  S.expenses.slice().sort(byDateAsc).forEach(function (x) { exp.push([fmtD(x.date), x.category || "", r2(x.amount), mName(x.method), x.note || ""]); });
+  var hand = [["التاريخ", "المبلغ", "طريقة الدفع", "ملاحظة"]];
+  S.handovers.slice().sort(byDateAsc).forEach(function (x) { hand.push([fmtD(x.date), r2(x.amount), mName(x.method), x.note || ""]); });
+  var clo = [["التاريخ", "المفروض في الدرج", "المعدود فعلاً", "الفرق", "ملاحظة"]];
+  S.closings.slice().sort(byDateAsc).forEach(function (x) { clo.push([fmtD(x.date), r2(x.expected), r2(x.counted), r2(x.diff), x.note || ""]); });
+  var sm = [["الشهر", "طريقة الدفع", "مستلم", "مصاريف", "مسلّم للمالك", "الصافي"]];
+  monthsWithData().forEach(function (ym) {
+    var st = monthStats(ym);
+    METHODS.forEach(function (m) {
+      sm.push([arMonth(ym), m.n, st.rec[m.k], st.exp[m.k], st.hand[m.k], r2(st.rec[m.k] - st.exp[m.k] - st.hand[m.k])]);
+    });
+    sm.push([arMonth(ym), "الإجمالي", st.t.rec, st.t.exp, st.t.hand, st.t.net]);
+  });
+  if (sm.length === 1) sm.push(["لا توجد بيانات", "", 0, 0, 0, 0]);
+  return [
+    { name: "الاستلام", rows: rec },
+    { name: "المصاريف", rows: exp },
+    { name: "التسليم", rows: hand },
+    { name: "التقفيلات", rows: clo },
+    { name: "ملخص شهري", rows: sm }
+  ];
+}
+/* ---------- xlsx reader ---------- */
+async function inflateRaw(bytes) {
+  if (typeof DecompressionStream === "undefined") throw new Error("الجهاز ده مش بيدعم فك الضغط، استورد ملف JSON بدل Excel");
+  var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function unzip(bytes) {
+  var dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength), eocd = -1;
+  var stop = Math.max(0, bytes.length - 22 - 65535);
+  for (var i = bytes.length - 22; i >= stop; i--) { if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; } }
+  if (eocd < 0) throw new Error("الملف مش ملف Excel صالح");
+  var count = dv.getUint16(eocd + 10, true), off = dv.getUint32(eocd + 16, true), out = {}, dec = new TextDecoder();
+  for (var n = 0; n < count; n++) {
+    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    var method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true);
+    var nlen = dv.getUint16(off + 28, true), elen = dv.getUint16(off + 30, true), clen = dv.getUint16(off + 32, true);
+    var lho = dv.getUint32(off + 42, true);
+    var name = dec.decode(bytes.subarray(off + 46, off + 46 + nlen));
+    var lnlen = dv.getUint16(lho + 26, true), lelen = dv.getUint16(lho + 28, true);
+    var start = lho + 30 + lnlen + lelen;
+    var data = bytes.subarray(start, start + csize);
+    if (method === 8) data = await inflateRaw(data);
+    else if (method !== 0) throw new Error("نوع ضغط غير مدعوم");
+    out[name] = data;
+    off += 46 + nlen + elen + clen;
+  }
+  return out;
+}
+function parseSheetRows(xml, shared) {
+  var doc = new DOMParser().parseFromString(xml, "application/xml");
+  var rowEls = doc.getElementsByTagName("row"), rows = [];
+  for (var i = 0; i < rowEls.length; i++) {
+    var cells = [], cs = rowEls[i].getElementsByTagName("c");
+    for (var j = 0; j < cs.length; j++) {
+      var c = cs[j], ref = c.getAttribute("r") || "", t = c.getAttribute("t");
+      var ci = ref ? colIndex(ref.replace(/\d+/g, "")) : j;
+      var val = "";
+      if (t === "inlineStr") { var tn = c.getElementsByTagName("t")[0]; val = tn ? tn.textContent : ""; }
+      else if (t === "s") { var sv = c.getElementsByTagName("v")[0]; val = sv ? (shared[+sv.textContent] || "") : ""; }
+      else {
+        var vn = c.getElementsByTagName("v")[0];
+        val = vn ? vn.textContent : "";
+        if (val !== "" && isFinite(+val)) val = +val;
+      }
+      cells[ci] = val;
+    }
+    rows.push(cells);
+  }
+  return rows;
+}
+async function readXlsxSheets(arrayBuffer) {
+  var entries = await unzip(new Uint8Array(arrayBuffer)), dec = new TextDecoder();
+  var wbXml = entries["xl/workbook.xml"] ? dec.decode(entries["xl/workbook.xml"]) : "";
+  var relsXml = entries["xl/_rels/workbook.xml.rels"] ? dec.decode(entries["xl/_rels/workbook.xml.rels"]) : "";
+  var shared = [];
+  if (entries["xl/sharedStrings.xml"]) {
+    var sdoc = new DOMParser().parseFromString(dec.decode(entries["xl/sharedStrings.xml"]), "application/xml");
+    var sis = sdoc.getElementsByTagName("si");
+    for (var i = 0; i < sis.length; i++) {
+      var ts = sis[i].getElementsByTagName("t"), txt = "";
+      for (var j = 0; j < ts.length; j++) txt += ts[j].textContent;
+      shared.push(txt);
+    }
+  }
+  var relMap = {};
+  (relsXml.match(/<Relationship\b[^>]*>/g) || []).forEach(function (tag) {
+    var id = (tag.match(/(?:^|\s)Id="([^"]*)"/) || [])[1];
+    var tg = (tag.match(/(?:^|\s)Target="([^"]*)"/) || [])[1];
+    if (id && tg) relMap[id] = tg;
+  });
+  var sheets = [];
+  (wbXml.match(/<sheet\b[^>]*>/g) || []).forEach(function (tag) {
+    var rawName = (tag.match(/(?:^|\s)name="([^"]*)"/) || [])[1];
+    var rid = (tag.match(/(?:^|\s)r:id="([^"]*)"/) || [])[1];
+    if (!rawName || !rid) return;
+    var nm = rawName.replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    var target = relMap[rid];
+    if (!target) return;
+    var t = String(target).replace(/^\//, "");
+    var path = /^xl\//.test(t) ? t : "xl/" + t;
+    if (!entries[path]) return;
+    sheets.push({ name: nm.trim(), rows: parseSheetRows(dec.decode(entries[path]), shared) });
+  });
+  return sheets;
+}
+function rowsToItems(rows, cols) {
+  var out = [];
+  for (var i = 1; i < rows.length; i++) {
+    var r = rows[i] || [];
+    var date = toISO(r[cols.date]);
+    if (!date) continue;
+    var amount = num(r[cols.amount]);
+    if (!isFinite(amount)) continue;
+    out.push({ date: date, amount: amount, row: r });
+  }
+  return out;
+}
+function importFromSheets(sheets) {
+  var find = function (n) { for (var i = 0; i < sheets.length; i++) if (sheets[i].name === n) return sheets[i]; return null; };
+  var sRec = find("الاستلام"), sExp = find("المصاريف"), sHand = find("التسليم"), sClo = find("التقفيلات");
+  if (!sRec && !sExp && !sHand) throw new Error("الملف ده مش تصدير من التطبيق (مفيش شيتات معروفة)");
+  var next = blank(), counts = { receipts: 0, expenses: 0, handovers: 0, closings: 0 };
+  if (sRec) rowsToItems(sRec.rows, { date: 0, amount: 2 }).forEach(function (it) {
+    next.receipts.push({ id: uid(), date: it.date, method: mKey(it.row[1]), amount: it.amount, note: String(it.row[3] || ""), at: Date.now() });
+    counts.receipts++;
+  });
+  if (sExp) rowsToItems(sExp.rows, { date: 0, amount: 2 }).forEach(function (it) {
+    next.expenses.push({ id: uid(), date: it.date, category: String(it.row[1] || "أخرى"), amount: it.amount, method: mKey(it.row[3]), note: String(it.row[4] || ""), at: Date.now() });
+    counts.expenses++;
+  });
+  if (sHand) rowsToItems(sHand.rows, { date: 0, amount: 1 }).forEach(function (it) {
+    next.handovers.push({ id: uid(), date: it.date, amount: it.amount, method: mKey(it.row[2]), note: String(it.row[3] || ""), at: Date.now() });
+    counts.handovers++;
+  });
+  if (sClo) rowsToItems(sClo.rows, { date: 0, amount: 1 }).forEach(function (it) {
+    next.closings.push({ id: uid(), date: it.date, expected: num(it.row[1]) || 0, counted: num(it.row[2]) || 0, diff: num(it.row[3]) || 0, note: String(it.row[4] || ""), at: Date.now() });
+    counts.closings++;
+  });
+  return { state: next, counts: counts };
+}
+/*==CORE-END==*/
+/* ---------- app state ---------- */
+var storageOK = true;
+var S = loadState();
+function loadState() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return blank();
+      var b = blank();
+      o.settings = Object.assign(b.settings, o.settings || {});
+      ["receipts", "expenses", "handovers", "closings"].forEach(function (k) {
+        if (!Array.isArray(o[k])) o[k] = [];
+      });
+      return o;
+    }
+    localStorage.setItem(KEY + "_probe", "1");
+    localStorage.removeItem(KEY + "_probe");
+  } catch (e) { storageOK = false; }
+  return blank();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; }
+  catch (e) { storageOK = false; toast("مش قادر أحفظ على الجهاز، اعمل تصدير فورًا"); }
+}
+function toast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._tm); t._tm = setTimeout(function () { t.classList.remove("on"); }, 2600);
+}
+var ui = { tab: "today", date: todayISO(), month: todayISO().slice(0, 7) };
+
+/* ---------- sheet ---------- */
+var sheetOk = null;
+function openSheet(o) {
+  closeSheet();
+  var wrap = document.createElement("div");
+  wrap.className = "sheetwrap"; wrap.id = "sheetwrap";
+  wrap.innerHTML =
+    '<div class="sheetback" data-act="sheetclose"></div>' +
+    '<div class="sheet" role="dialog" aria-modal="true">' +
+      '<div class="shead"><h2>' + o.title + '</h2><button class="x" data-act="sheetclose" aria-label="إغلاق">✕</button></div>' +
+      '<div class="sbody">' + o.html + '</div>' +
+      '<div class="sfoot"><button class="btn ghost" data-act="sheetclose">إلغاء</button>' +
+      '<button class="btn ' + (o.danger ? "danger" : "gold") + '" id="sheetok">' + (o.ok || "حفظ") + '</button></div>' +
+    '</div>';
+  document.body.appendChild(wrap);
+  sheetOk = o.onOk;
+  document.getElementById("sheetok").onclick = function () {
+    if (!sheetOk) { closeSheet(); return; }
+    var res = sheetOk(wrap);
+    if (res && typeof res.then === "function") { res.then(function (r) { if (r !== false) closeSheet(); }); return; }
+    if (res !== false) closeSheet();
+  };
+  var first = wrap.querySelector("input,select,textarea");
+  if (first && !("ontouchstart" in window)) first.focus();
+}
+function closeSheet() {
+  var w = document.getElementById("sheetwrap");
+  if (w) w.remove();
+  sheetOk = null;
+}
+function field(label, inner, hint) {
+  return '<div class="field"><label>' + label + "</label>" + inner + (hint ? '<div class="hint">' + hint + "</div>" : "") + "</div>";
+}
+function errBox(wrap, msg) {
+  var e = wrap.querySelector(".err");
+  if (e) e.textContent = msg || "";
+}
+function amountInput(id, value, ph) {
+  return '<input id="' + id + '" type="text" inputmode="decimal" autocomplete="off" placeholder="' + (ph || "0") + '" value="' + (value == null ? "" : value) + '">';
+}
+function methodSelect(id, sel) {
+  return '<select id="' + id + '">' + METHODS.map(function (m) {
+    return '<option value="' + m.k + '"' + (m.k === sel ? " selected" : "") + ">" + m.n + " — " + m.d + "</option>";
+  }).join("") + "</select>";
+}
+function dateInput(id, value) { return '<input id="' + id + '" type="date" value="' + value + '">'; }
+
+/* ---------- shared bits ---------- */
+function dateBar(kind) {
+  var isMonth = kind === "month";
+  var mid = isMonth
+    ? '<div class="dw">اختر الشهر</div><div class="dd">' + arMonth(ui.month) + '</div><input type="month" data-act="setmonth" value="' + ui.month + '">'
+    : '<div class="dw">' + weekdayOf(ui.date) + '</div><div class="dd">' + fmtD(ui.date) + '</div><input type="date" data-act="setdate" value="' + ui.date + '">';
+  return '<div class="datebar">' +
+    '<button class="navbtn" data-act="' + (isMonth ? "monthprev" : "dayprev") + '">' + (isMonth ? "السابق" : "أمس") + '</button>' +
+    '<div class="dmid">' + mid + '</div>' +
+    '<button class="navbtn" data-act="' + (isMonth ? "monthnext" : "daynext") + '">' + (isMonth ? "التالي" : "غدًا") + '</button>' +
+    '</div>';
+}
+function warnStorage() {
+  return storageOK ? "" : '<div class="warnbar">البيانات مش بتتحفظ على الجهاز ده. اعمل تصدير Excel أو JSON قبل ما تقفل الصفحة.</div>';
+}
+function rowItem(o) {
+  return '<div class="row">' +
+    '<div class="rl"><b>' + o.title + '</b><span>' + o.sub + '</span></div>' +
+    (o.value != null ? '<div class="rv ' + (o.cls || "") + '">' + o.value + '</div>' : "") +
+    (o.del ? '<button class="del" data-act="del" data-kind="' + o.del.kind + '" data-id="' + o.del.id + '" aria-label="حذف">✕</button>' : "") +
+    (o.right || "") + '</div>';
+}
+
+/* ---------- view: today ---------- */
+function viewToday() {
+  var d = ui.date, recs = onDate(S.receipts, d), exps = onDate(S.expenses, d), hands = onDate(S.handovers, d);
+  var byM = totalsByMethod(recs), b = balances(), cash = b.cash;
+  var h = warnStorage() + dateBar("day");
+  h += '<div class="kpis">' +
+    '<div class="kpi gold"><div class="k">إيراد اليوم المستلم</div><div class="v">' + money(sumOf(recs)) + ' <small>ج.م</small></div></div>' +
+    '<div class="kpi"><div class="k">كاش في الدرج دلوقتي</div><div class="v">' + money(cash) + ' <small>ج.م</small></div></div>' +
+    '</div>';
+  h += '<div class="card"><div class="card-h"><h2>الاستلام من الاستقبال</h2><span class="sub">إجمالي اليوم لكل طريقة</span></div>';
+  METHODS.forEach(function (m) {
+    h += '<div class="mrow"><div class="mn"><b>' + m.n + '</b><span>' + m.d + '</span></div>' +
+      '<div class="mv">' + money(byM[m.k]) + '</div>' +
+      '<button class="addbtn" data-act="addrec" data-m="' + m.k + '" aria-label="إضافة استلام ' + m.n + '">+</button></div>';
+  });
+  h += '<div class="row" style="border-top:1px solid var(--line);margin-top:6px;padding-top:12px">' +
+    '<div class="rl"><b>إجمالي المستلم</b><span>' + recs.length + ' حركة استلام</span></div>' +
+    '<div class="rv" style="color:var(--gold2);font-size:16px">' + moneyS(sumOf(recs)) + '</div></div>';
+  h += "</div>";
+  h += '<div class="card"><div class="card-h"><h2>حركات اليوم</h2><span class="sub">' + fmtD(d) + '</span></div><div class="list">';
+  var items = [];
+  recs.forEach(function (x) { items.push({ at: x.at || 0, html: rowItem({ title: "استلام " + mName(x.method), sub: x.note || "استلام من الاستقبال", value: moneyS(x.amount), cls: "pos", del: { kind: "receipts", id: x.id } }) }); });
+  exps.forEach(function (x) { items.push({ at: x.at || 0, html: rowItem({ title: "مصروف: " + (x.category || "أخرى"), sub: (x.note || "بدون ملاحظة") + " · " + mName(x.method), value: moneyS(-x.amount), cls: "neg", del: { kind: "expenses", id: x.id } }) }); });
+  hands.forEach(function (x) { items.push({ at: x.at || 0, html: rowItem({ title: "تسليم للمالك", sub: (x.note || "تسليم نقدي") + " · " + mName(x.method), value: moneyS(-x.amount), cls: "neg", del: { kind: "handovers", id: x.id } }) }); });
+  if (!items.length) h += '<div class="empty">مفيش حركات في اليوم ده</div>';
+  else { items.sort(function (a, b2) { return a.at - b2.at; }); items.forEach(function (i) { h += i.html; }); }
+  h += "</div></div>";
+  h += '<div class="card"><div class="card-h"><h2>في إيد المدير</h2><span class="sub">كل الفترات</span></div>' +
+    '<div class="hero"><div class="lab">الإجمالي</div><div class="val">' + moneyS(balanceTotal()) + '</div></div>' +
+    '<div class="chips">' + METHODS.map(function (m) { return '<span class="chip">' + m.n + ' <b>' + money(b[m.k]) + '</b></span>'; }).join("") + "</div>" +
+    '<div class="note" style="margin-top:10px">الرصيد = كل اللي استلمه ناقص مصاريفه وناقص اللي سلّمه لك.</div></div>';
+  return h;
+}
+
+/* ---------- view: expenses ---------- */
+function viewExp() {
+  var d = ui.date, exps = onDate(S.expenses, d);
+  var h = warnStorage() + dateBar("day");
+  h += '<div class="kpis"><div class="kpi"><div class="k">مصاريف اليوم</div><div class="v">' + money(sumOf(exps)) + ' <small>ج.م</small></div></div>' +
+    '<div class="kpi"><div class="k">عدد البنود</div><div class="v">' + exps.length + '</div></div></div>';
+  h += '<button class="btn gold block" data-act="addexp" style="margin-bottom:12px">+ إضافة مصروف</button>';
+  h += '<div class="card"><div class="card-h"><h2>مصاريف ' + fmtD(d) + '</h2><span class="sub">' + arDate(d) + '</span></div><div class="list">';
+  if (!exps.length) h += '<div class="empty">مفيش مصاريف مسجلة في اليوم ده</div>';
+  exps.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).forEach(function (x) {
+    h += rowItem({ title: x.category || "أخرى", sub: (x.note || "بدون ملاحظة") + " · " + mName(x.method), value: moneyS(-x.amount), cls: "neg", del: { kind: "expenses", id: x.id } });
+  });
+  h += "</div></div>";
+  var mSt = monthStats(ui.date.slice(0, 7));
+  h += '<div class="card"><div class="card-h"><h2>إجمالي مصاريف ' + arMonth(ui.date.slice(0, 7)) + '</h2></div>' +
+    '<div class="hero"><div class="lab">الشهر كله</div><div class="val">' + moneyS(mSt.t.exp) + '</div></div></div>';
+  return h;
+}
+
+/* ---------- view: handover ---------- */
+function viewHand() {
+  var d = ui.date, hands = onDate(S.handovers, d);
+  var mSt = monthStats(ui.month);
+  var h = warnStorage() + dateBar("day");
+  h += '<div class="kpis">' +
+    '<div class="kpi"><div class="k">مسلّم للمالك هذا الشهر</div><div class="v">' + money(mSt.t.hand) + ' <small>ج.م</small></div></div>' +
+    '<div class="kpi"><div class="k">في إيدك دلوقتي</div><div class="v">' + money(balanceTotal()) + ' <small>ج.م</small></div></div></div>';
+  h += '<button class="btn gold block" data-act="addhand" style="margin-bottom:12px">+ تسليم مبلغ للمالك</button>';
+  h += '<div class="card"><div class="card-h"><h2>تسليمات ' + fmtD(d) + '</h2><span class="sub">' + arDate(d) + '</span></div><div class="list">';
+  if (!hands.length) h += '<div class="empty">مفيش تسليم في اليوم ده</div>';
+  hands.slice().sort(function (a, b) { return (a.at || 0) - (b.at || 0); }).forEach(function (x) {
+    h += rowItem({ title: moneyS(x.amount), sub: (x.note || "تسليم نقدي") + " · " + mName(x.method), del: { kind: "handovers", id: x.id } });
+  });
+  h += "</div></div>";
+  var all = S.handovers.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).slice(0, 15);
+  h += '<div class="card"><div class="card-h"><h2>آخر التسليمات</h2><span class="sub">إجمالي ' + moneyS(sumOf(S.handovers)) + '</span></div><div class="list">';
+  if (!all.length) h += '<div class="empty">لسه مفيش تسليمات</div>';
+  all.forEach(function (x) {
+    h += rowItem({ title: moneyS(x.amount), sub: fmtD(x.date) + " · " + mName(x.method) + (x.note ? " · " + x.note : "") });
+  });
+  h += "</div></div>";
+  return h;
+}
+
+/* ---------- view: closing ---------- */
+function viewClose() {
+  var d = ui.date;
+  var expected = expectedCashOn(d);
+  var c = closingOf(d);
+  var recs = onDate(S.receipts, d), exps = onDate(S.expenses, d), hands = onDate(S.handovers, d);
+  var h = warnStorage() + dateBar("day");
+  h += '<div class="card"><div class="card-h"><h2>تقفيل ' + fmtD(d) + '</h2><span class="sub">' + arDate(d) + '</span></div>';
+  h += '<div class="list">' +
+    rowItem({ title: "كاش مستلم", sub: "من الاستقبال", value: moneyS(sumOf(recs.filter(function (x) { return x.method === "cash"; }))) }) +
+    rowItem({ title: "مصاريف كاش", sub: "مدفوعة من الدرج", value: moneyS(-sumOf(exps.filter(function (x) { return x.method === "cash"; }))), cls: "neg" }) +
+    rowItem({ title: "تسليم كاش للمالك", sub: "خرج من الدرج", value: moneyS(-sumOf(hands.filter(function (x) { return x.method === "cash"; }))), cls: "neg" }) +
+    "</div>";
+  h += '<div class="hero" style="margin-top:12px"><div class="lab">المفروض في الدرج (الافتتاحي + حركة لحد اليوم)</div><div class="val">' + moneyS(expected) + '</div></div>';
+  h += "</div>";
+  h += '<div class="card"><div class="card-h"><h2>عدّيت الدرج؟</h2><span class="sub">اكتب اللي لقيته فعلاً</span></div>' +
+    '<div class="field"><label>المبلغ الموجود فعلاً في الدرج</label>' + amountInput("counted", c ? c.counted : "", "0") + "</div>" +
+    '<div class="field"><label>ملاحظة (اختياري)</label><input id="cnote" type="text" value="' + (c && c.note ? String(c.note).replace(/"/g, "&quot;") : "") + '" placeholder="مثال: فيه 50 فكة"></div>' +
+    '<div id="diffbox" style="margin:2px 0 12px"></div>' +
+    '<button class="btn gold block" data-act="saveclose">' + (c ? "تحديث تقفيل اليوم" : "حفظ التقفيل") + "</button></div>";
+  if (c) {
+    h += '<div class="card"><div class="card-h"><h2>التقفيل المحفوظ</h2></div>' +
+      '<div class="list">' +
+      rowItem({ title: "المفروض", sub: "وقت التقفيل", value: moneyS(c.expected) }) +
+      rowItem({ title: "المعدود", sub: "اللي في الدرج", value: moneyS(c.counted) }) +
+      rowItem({ title: "الفرق", sub: c.diff === 0 ? "مطابق" : (c.diff > 0 ? "زيادة في الدرج" : "عجز في الدرج"), value: moneyS(c.diff), cls: c.diff === 0 ? "pos" : "neg" }) +
+      (c.note ? rowItem({ title: "ملاحظة", sub: c.note }) : "") +
+      "</div></div>";
+  }
+  var list = S.closings.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).slice(0, 12);
+  if (list.length) {
+    h += '<div class="card"><div class="card-h"><h2>آخر التقفيلات</h2></div><div class="list">';
+    list.forEach(function (x) {
+      h += rowItem({ title: fmtD(x.date), sub: "المفروض " + moneyS(x.expected) + " · المعدود " + moneyS(x.counted), value: moneyS(x.diff), cls: x.diff === 0 ? "pos" : "neg" });
+    });
+    h += "</div></div>";
+  }
+  return h;
+}
+
+/* ---------- view: reports ---------- */
+function viewRep() {
+  var ym = ui.month, st = monthStats(ym), days = monthDays(ym);
+  var h = warnStorage() + dateBar("month");
+  h += '<div class="kpis">' +
+    '<div class="kpi gold"><div class="k">إيراد الشهر</div><div class="v">' + money(st.t.rec) + ' <small>ج.م</small></div></div>' +
+    '<div class="kpi"><div class="k">مصاريف الشهر</div><div class="v">' + money(st.t.exp) + ' <small>ج.م</small></div></div>' +
+    '<div class="kpi"><div class="k">مسلّم للمالك</div><div class="v">' + money(st.t.hand) + ' <small>ج.م</small></div></div>' +
+    '<div class="kpi"><div class="k">صافي الشهر</div><div class="v">' + money(st.t.net) + ' <small>ج.م</small></div></div>' +
+    '</div>';
+  h += '<div class="card"><div class="card-h"><h2>كل طريقة دفع</h2><span class="sub">' + arMonth(ym) + '</span></div>' +
+    '<div class="tw"><table><thead><tr><th>الطريقة</th><th class="num">مستلم</th><th class="num">مصاريف</th><th class="num">مسلّم</th><th class="num">الصافي</th></tr></thead><tbody>';
+  METHODS.forEach(function (m) {
+    var net = r2(st.rec[m.k] - st.exp[m.k] - st.hand[m.k]);
+    h += "<tr><td>" + m.n + '</td><td class="num">' + money(st.rec[m.k]) + '</td><td class="num">' + money(st.exp[m.k]) + '</td><td class="num">' + money(st.hand[m.k]) + '</td><td class="num ' + (net < 0 ? "neg" : "") + '">' + money(net) + "</td></tr>";
+  });
+  h += '</tbody><tfoot><tr><td>الإجمالي</td><td class="num">' + money(st.t.rec) + '</td><td class="num">' + money(st.t.exp) + '</td><td class="num">' + money(st.t.hand) + '</td><td class="num">' + money(st.t.net) + "</td></tr></tfoot></table></div></div>";
+  h += '<div class="card"><div class="card-h"><h2>يوم بيوم</h2><span class="sub">' + days.length + ' يوم فيه حركة</span></div>';
+  if (!days.length) h += '<div class="empty">مفيش حركة في الشهر ده</div>';
+  else {
+    h += '<div class="tw"><table><thead><tr><th>التاريخ</th><th class="num">مستلم</th><th class="num">مصاريف</th><th class="num">مسلّم</th></tr></thead><tbody>';
+    days.forEach(function (x) {
+      h += "<tr><td>" + fmtD(x.date) + '</td><td class="num">' + money(x.rec) + '</td><td class="num">' + money(x.exp) + '</td><td class="num">' + money(x.hand) + "</td></tr>";
+    });
+    h += "</tbody></table></div>";
+  }
+  h += "</div>";
+  var diffs = S.closings.filter(function (x) { return x.date.slice(0, 7) === ym && x.diff !== 0; });
+  if (diffs.length) {
+    h += '<div class="card"><div class="card-h"><h2>فروق التقفيل</h2><span class="sub">' + diffs.length + ' يوم</span></div><div class="list">';
+    diffs.forEach(function (x) {
+      h += rowItem({ title: fmtD(x.date), sub: (x.diff > 0 ? "زيادة" : "عجز") + " عن المفروض", value: moneyS(x.diff), cls: "neg" });
+    });
+    h += "</div></div>";
+  }
+  h += '<div class="card"><div class="card-h"><h2>تصدير واستيراد</h2></div>' +
+    '<button class="btn gold block" data-act="expxlsx" style="margin-bottom:8px">تصدير Excel (xlsx)</button>' +
+    '<button class="btn block" data-act="expjson" style="margin-bottom:8px">تصدير نسخة JSON</button>' +
+    '<button class="btn block" data-act="impjson">استيراد نسخة JSON</button>' +
+    '<div class="note" style="margin-top:10px">الملف بيطلع بكل الشهور، مش الشهر ده بس.</div></div>';
+  return h;
+}
+
+/* ---------- view: settings ---------- */
+function viewSet() {
+  var s = S.settings;
+  var h = warnStorage();
+  h += '<div class="card"><div class="card-h"><h2>الأسماء</h2></div>' +
+    field("اسم العيادة", '<input id="s_clinic" type="text" value="' + (s.clinic || "") + '">') +
+    field("اسم المالك (اللي بتسلّمه الفلوس)", '<input id="s_owner" type="text" value="' + (s.owner || "") + '">') +
+    field("اسم المدير", '<input id="s_manager" type="text" value="' + (s.manager || "") + '">') +
+    field("الرصيد الافتتاحي في الدرج", amountInput("s_opening", s.openingCash || "", "0"), "الكاش اللي كان في الدرج يوم ما بدأت تستخدم التطبيق. سيبها صفر لو الدرج كان فاضي.") +
+    '<button class="btn gold block" data-act="savesettings">حفظ</button></div>';
+  h += '<div class="card"><div class="card-h"><h2>قفل التطبيق</h2></div>' +
+    '<div class="note" style="margin-bottom:12px">التطبيق بيسأل على باس كي أول ما يتفتح. الباس كي متخزن على الجهاز ده بس، ومحدش يقدر يشوفه.</div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+    '<button class="btn sm" data-act="changepin">تغيير الباس كي</button>' +
+    '<button class="btn sm" data-act="locknow">اقفل دلوقتي</button></div></div>';
+  h += '<div class="card"><div class="card-h"><h2>البيانات</h2></div>' +
+    '<div class="list">' + rowItem({ title: "حركات استلام", sub: "", value: S.receipts.length }) +
+    rowItem({ title: "مصاريف", sub: "", value: S.expenses.length }) +
+    rowItem({ title: "تسليمات", sub: "", value: S.handovers.length }) +
+    rowItem({ title: "تقفيلات", sub: "", value: S.closings.length }) + "</div>" +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+    '<button class="btn gold sm" data-act="expxlsx">تصدير Excel</button>' +
+    '<button class="btn sm" data-act="expjson">تصدير JSON</button>' +
+    '<button class="btn sm" data-act="impjson">استيراد JSON</button>' +
+    '<button class="btn sm" data-act="impxlsx">استيراد Excel</button></div></div>';
+  h += '<div class="card"><div class="card-h"><h2>شرح سريع</h2></div><div class="note">' +
+    "١. في تبويب «اليوم» سجّل اللي استلمته من الاستقبال، كل طريقة دفع لوحدها. لو بتسجل مبلغ واحد آخر اليوم اكتبه مرة واحدة، ولو بتسجل كل مبلغ في وقته اضغط + وكررها.<br>" +
+    "٢. «مصاريف»: كل مصروف بند ومبلغ وملاحظة، وافتراضيًا بيتخصم من الكاش.<br>" +
+    "٣. «تسليم»: كل مبلغ بتسلّمه للمالك بتاريخه، والرصيد الباقي في إيدك بيظهر فوق.<br>" +
+    "٤. «تقفيل»: بعد ما تعدّ الدرج اكتب المبلغ الفعلي، والتطبيق يقولك الفرق.<br>" +
+    "٥. «تقارير»: الشهر كله لكل طريقة دفع + تصدير Excel و JSON.<br>" +
+    "٦. القفل: أول مرة تفتح التطبيق تختار باس كي. تقدر تغيّره من الإعدادات، والتطبيق بيقفل لوحده بعد ٥ دقايق بره.<br><br>" +
+    "بياناتك محفوظة على الموبايل ده بس. اعمل تصدير JSON كل فترة كنسخة احتياطية." +
+    "</div></div>";
+  h += '<div class="card"><div class="card-h"><h2>مسح البيانات</h2></div>' +
+    '<div class="note" style="margin-bottom:10px">بيمسح كل الحركات من على الجهاز. الأفضل تصدّر نسخة الأول.</div>' +
+    '<button class="btn danger block" data-act="clearall">مسح كل البيانات</button></div>';
+  return h;
+}
+
+/* ---------- actions: add ---------- */
+function addReceipt(method) {
+  openSheet({
+    title: "استلام من الاستقبال", ok: "حفظ الاستلام",
+    html: '<div class="err"></div>' +
+      field("طريقة الدفع", methodSelect("f_method", method || "cash")) +
+      field("المبلغ", amountInput("f_amount", "", "0")) +
+      field("ملاحظة (اختياري)", '<input id="f_note" type="text" placeholder="مثال: إيراد الفترة الصباحية">') +
+      field("التاريخ", dateInput("f_date", ui.date)),
+    onOk: function (w) {
+      var amount = num(w.querySelector("#f_amount").value);
+      if (!isFinite(amount) || amount <= 0) { errBox(w, "اكتب مبلغ صحيح أكبر من صفر"); return false; }
+      var date = w.querySelector("#f_date").value || ui.date;
+      S.receipts.push({ id: uid(), date: date, method: w.querySelector("#f_method").value, amount: amount, note: w.querySelector("#f_note").value.trim(), at: Date.now() });
+      save(); ui.date = date; render(); toast("تم تسجيل " + moneyS(amount));
+    }
+  });
+}
+function addExpense() {
+  openSheet({
+    title: "مصروف جديد", ok: "حفظ المصروف",
+    html: '<div class="err"></div>' +
+      field("البند", '<select id="f_cat">' + CATS.map(function (c) { return '<option value="' + c + '">' + c + "</option>"; }).join("") + "</select>") +
+      field("المبلغ", amountInput("f_amount", "", "0")) +
+      field("مدفوع من", methodSelect("f_method", "cash"), "افتراضيًا من الكاش اللي في الدرج") +
+      field("ملاحظة (اختياري)", '<input id="f_note" type="text" placeholder="مثال: ٤ علب قفازات">') +
+      field("التاريخ", dateInput("f_date", ui.date)),
+    onOk: function (w) {
+      var amount = num(w.querySelector("#f_amount").value);
+      if (!isFinite(amount) || amount <= 0) { errBox(w, "اكتب مبلغ صحيح أكبر من صفر"); return false; }
+      var date = w.querySelector("#f_date").value || ui.date;
+      S.expenses.push({ id: uid(), date: date, category: w.querySelector("#f_cat").value, amount: amount, method: w.querySelector("#f_method").value, note: w.querySelector("#f_note").value.trim(), at: Date.now() });
+      save(); ui.date = date; render(); toast("تم تسجيل مصروف " + moneyS(amount));
+    }
+  });
+}
+function addHandover() {
+  var bal = balanceTotal();
+  openSheet({
+    title: "تسليم للمالك", ok: "حفظ التسليم",
+    html: '<div class="err"></div>' +
+      field("المبلغ", amountInput("f_amount", "", "0"), "الرصيد اللي في إيدك دلوقتي: " + moneyS(bal)) +
+      field("طريقة الدفع", methodSelect("f_method", "cash")) +
+      field("ملاحظة (اختياري)", '<input id="f_note" type="text" placeholder="مثال: تسليم نص الشهر">') +
+      field("التاريخ", dateInput("f_date", ui.date)),
+    onOk: function (w) {
+      var amount = num(w.querySelector("#f_amount").value);
+      if (!isFinite(amount) || amount <= 0) { errBox(w, "اكتب مبلغ صحيح أكبر من صفر"); return false; }
+      var date = w.querySelector("#f_date").value || ui.date;
+      S.handovers.push({ id: uid(), date: date, amount: amount, method: w.querySelector("#f_method").value, note: w.querySelector("#f_note").value.trim(), at: Date.now() });
+      save(); ui.date = date; render(); toast("تم تسجيل تسليم " + moneyS(amount));
+    }
+  });
+}
+function delItem(kind, id) {
+  var label = { receipts: "حركة الاستلام", expenses: "المصروف", handovers: "التسليم" }[kind] || "الحركة";
+  openSheet({
+    title: "تأكيد الحذف", ok: "احذف", danger: true,
+    html: '<div class="note">هتحذف ' + label + ' نهائيًا من على الجهاز. متأكد؟</div>',
+    onOk: function () {
+      S[kind] = S[kind].filter(function (x) { return x.id !== id; });
+      save(); render(); toast("تم الحذف");
+    }
+  });
+}
+function saveClosing() {
+  var counted = num(document.getElementById("counted").value);
+  if (!isFinite(counted) || counted < 0) { toast("اكتب المبلغ اللي في الدرج"); return; }
+  var note = document.getElementById("cnote").value.trim();
+  var expected = expectedCashOn(ui.date);
+  var existing = closingOf(ui.date);
+  if (existing) { existing.expected = expected; existing.counted = counted; existing.diff = r2(counted - expected); existing.note = note; existing.at = Date.now(); }
+  else S.closings.push({ id: uid(), date: ui.date, expected: expected, counted: counted, diff: r2(counted - expected), note: note, at: Date.now() });
+  save(); render();
+  toast(r2(counted - expected) === 0 ? "التقفيل مطابق ✓" : "تم حفظ التقفيل، الفرق " + moneyS(r2(counted - expected)));
+}
+function paintDiff() {
+  var box = document.getElementById("diffbox");
+  if (!box) return;
+  var raw = document.getElementById("counted").value;
+  var counted = num(raw);
+  if (!isFinite(counted)) { box.innerHTML = '<div class="note">المفروض في الدرج: <b>' + moneyS(expectedCashOn(ui.date)) + "</b></div>"; return; }
+  var diff = r2(counted - expectedCashOn(ui.date));
+  var color = diff === 0 ? "var(--green)" : "var(--red)";
+  var word = diff === 0 ? "مطابق ✓" : (diff > 0 ? "زيادة " : "عجز ") + moneyS(Math.abs(diff));
+  box.innerHTML = '<div style="font-size:15px;font-weight:700;color:' + color + '">الفرق: ' + word + "</div>";
+}
+function saveSettings() {
+  S.settings.clinic = document.getElementById("s_clinic").value.trim() || "كلاس دينت";
+  S.settings.owner = document.getElementById("s_owner").value.trim() || "المالك";
+  S.settings.manager = document.getElementById("s_manager").value.trim();
+  var op = num(document.getElementById("s_opening").value);
+  S.settings.openingCash = isFinite(op) ? op : 0;
+  save(); render(); toast("تم الحفظ");
+}
+
+/* ---------- export / import ---------- */
+function download(data, filename, mime) {
+  var blob = new Blob([data], { type: mime });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename; a.rel = "noopener";
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 5000);
+}
+function exportXlsx() {
+  try {
+    var bytes = buildXlsx(workbookSheets());
+    download(bytes, "ClassDent-Manager-" + todayISO() + ".xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    toast("تم تصدير ملف Excel");
+  } catch (e) { toast("مشكلة في التصدير: " + e.message); }
+}
+function exportJson() {
+  var out = { app: "classdent-manager", version: 1, exportedAt: new Date().toISOString(), settings: S.settings, receipts: S.receipts, expenses: S.expenses, handovers: S.handovers, closings: S.closings };
+  download(JSON.stringify(out, null, 1), "ClassDent-Manager-" + todayISO() + ".json", "application/json");
+  toast("تم تصدير نسخة JSON");
+}
+function pickFile(accept, cb) {
+  var inp = document.createElement("input");
+  inp.type = "file"; inp.accept = accept; inp.style.position = "fixed"; inp.style.left = "-9999px";
+  document.body.appendChild(inp);
+  inp.onchange = function () { var f = inp.files && inp.files[0]; inp.remove(); if (f) cb(f); };
+  inp.click();
+}
+function applyImport(next, counts, label) {
+  openSheet({
+    title: "استيراد " + label, ok: "استبدل البيانات", danger: true,
+    html: '<div class="note">هيتم استبدال كل البيانات الحالية بالملف ده:<br>' +
+      "استلام: " + counts.receipts + " · مصاريف: " + counts.expenses + " · تسليمات: " + counts.handovers + " · تقفيلات: " + counts.closings +
+      "<br><br>البيانات الحالية هتتمسح. لو محتاجها، اعمل تصدير الأول.</div>",
+    onOk: function () {
+      var keep = S.settings;
+      S = next; S.settings = Object.assign(keep, next.settings || {});
+      save(); render(); toast("تم الاستيراد");
+    }
+  });
+}
+function importJson() {
+  pickFile(".json,application/json", function (file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var o = JSON.parse(fr.result);
+        if (!o || typeof o !== "object" || (!Array.isArray(o.receipts) && !Array.isArray(o.expenses))) throw new Error("الملف مش نسخة من التطبيق");
+        var next = blank();
+        next.settings = Object.assign(next.settings, o.settings || {});
+        ["receipts", "expenses", "handovers", "closings"].forEach(function (k) { if (Array.isArray(o[k])) next[k] = o[k]; });
+        applyImport(next, { receipts: next.receipts.length, expenses: next.expenses.length, handovers: next.handovers.length, closings: next.closings.length }, "JSON");
+      } catch (e) { toast("مشكلة في الملف: " + e.message); }
+    };
+    fr.readAsText(file);
+  });
+}
+function importXlsx() {
+  pickFile(".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", function (file) {
+    var fr = new FileReader();
+    fr.onload = function () {
+      readXlsxSheets(fr.result).then(function (sheets) {
+        var res = importFromSheets(sheets);
+        applyImport(res.state, res.counts, "Excel");
+      }).catch(function (e) { toast("مشكلة في الملف: " + e.message); });
+    };
+    fr.readAsArrayBuffer(file);
+  });
+}
+function clearAll() {
+  openSheet({
+    title: "مسح كل البيانات", ok: "امسح", danger: true,
+    html: '<div class="note">هيتم مسح كل الحركات من على الجهاز. هعمل نسخة JSON الأول تلقائيًا وتنزّلها، بعدها أكّد المسح.</div>',
+    onOk: function () { exportJson(); setTimeout(function () { reallyClear(); }, 300); }
+  });
+}
+function reallyClear() {
+  openSheet({
+    title: "تأكيد أخير", ok: "امسح كل حاجة", danger: true,
+    html: '<div class="note">النسخة الاحتياطية نزلت في ملفات الموبايل. تأكد إنها موجودة قبل المسح.</div>',
+    onOk: function () { S = blank(); save(); ui.tab = "today"; render(); toast("تم المسح"); }
+  });
+}
+
+/* ---------- render ---------- */
+function render() {
+  var view = document.getElementById("view");
+  var map = { today: viewToday, exp: viewExp, hand: viewHand, close: viewClose, rep: viewRep, set: viewSet };
+  view.innerHTML = (map[ui.tab] || viewToday)();
+  ["today", "exp", "hand", "close", "rep"].forEach(function (t) {
+    var el = document.getElementById("tab-" + t);
+    if (el) el.classList.toggle("on", t === ui.tab);
+  });
+  var s = S.settings;
+  document.getElementById("hdrtitle").textContent = "خزنة " + (s.clinic || "كلاس دينت");
+  document.getElementById("hdrsub").textContent = (s.manager ? "المدير: " + s.manager + " · " : "") + "المالك: " + s.owner;
+  if (ui.tab === "close") paintDiff();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("click", function (e) {
+  var el = e.target.closest("[data-act]");
+  if (!el) return;
+  var a = el.getAttribute("data-act"), id = el.getAttribute("data-id");
+  if (a === "tab") { ui.tab = el.getAttribute("data-tab"); render(); }
+  else if (a === "dayprev") { ui.date = addDays(ui.date, -1); render(); }
+  else if (a === "daynext") { ui.date = addDays(ui.date, 1); render(); }
+  else if (a === "monthprev" || a === "monthnext") {
+    var p = ui.month.split("-"), d = new Date(+p[0], +p[1] - 1 + (a === "monthnext" ? 1 : -1), 1);
+    ui.month = d.getFullYear() + "-" + pad2(d.getMonth() + 1); render();
+  }
+  else if (a === "addrec") addReceipt(el.getAttribute("data-m"));
+  else if (a === "addexp") addExpense();
+  else if (a === "addhand") addHandover();
+  else if (a === "del") delItem(el.getAttribute("data-kind"), id);
+  else if (a === "saveclose") saveClosing();
+  else if (a === "savesettings") saveSettings();
+  else if (a === "expxlsx") exportXlsx();
+  else if (a === "expjson") exportJson();
+  else if (a === "impjson") importJson();
+  else if (a === "impxlsx") importXlsx();
+  else if (a === "clearall") clearAll();
+  else if (a === "lockok") lockOk();
+  else if (a === "lockforgot") forgotPin();
+  else if (a === "changepin") changePin();
+  else if (a === "locknow") lockNow();
+  else if (a === "sheetclose") closeSheet();
+});
+
+document.addEventListener("change", function (e) {
+  var el = e.target.closest("[data-act]");
+  if (!el) return;
+  var a = el.getAttribute("data-act");
+  if (a === "setdate" && el.value) { ui.date = el.value; render(); }
+  else if (a === "setmonth" && el.value) { ui.month = el.value; render(); }
+});
+document.addEventListener("input", function (e) {
+  if (e.target && e.target.id === "counted") paintDiff();
+});
+
+/* ---------- passcode lock ---------- */
+var LOCK_KEY = "cdt_lock_v1", LOCKOUT_KEY = "cdt_lockout_v1";
+var lockAttempts = 0, hiddenAt = 0;
+
+function lockRec() {
+  try { var r = localStorage.getItem(LOCK_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+}
+function b64(bytes) { var s = ""; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
+function randSalt() {
+  var a = new Uint8Array(16);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+  else for (var i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256);
+  return b64(a);
+}
+function weakHash(str) {
+  var h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (var i = 0; i < str.length; i++) {
+    var c = str.charCodeAt(i);
+    h1 = ((h1 ^ c) * 16777619) >>> 0;
+    h2 = ((h2 + c) * 2654435761) >>> 0;
+  }
+  return ("00000000" + h1.toString(16)).slice(-8) + ("00000000" + h2.toString(16)).slice(-8);
+}
+async function hashPin(pin, salt, iter) {
+  if (window.crypto && crypto.subtle && crypto.subtle.importKey && crypto.subtle.deriveBits) {
+    try {
+      var enc = new TextEncoder();
+      var key = await crypto.subtle.importKey("raw", enc.encode(pin), { name: "PBKDF2" }, false, ["deriveBits"]);
+      var bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode(salt), iterations: iter || 60000, hash: "SHA-256" }, key, 256);
+      return { alg: "p", hash: b64(new Uint8Array(bits)) };
+    } catch (e) { /* fall through to the simple hash */ }
+  }
+  var h = weakHash(salt + "|" + pin);
+  for (var i = 0; i < 2000; i++) h = weakHash(h + salt);
+  return { alg: "w", hash: h };
+}
+async function savePin(pin) {
+  var salt = randSalt(), iter = 60000;
+  var r = await hashPin(pin, salt, iter);
+  try { localStorage.setItem(LOCK_KEY, JSON.stringify({ salt: salt, iter: iter, alg: r.alg, hash: r.hash, at: Date.now() })); return true; }
+  catch (e) { return false; }
+}
+async function verifyPin(pin) {
+  var rec = lockRec();
+  if (!rec) return false;
+  if (rec.alg === "w") {
+    var h = weakHash(rec.salt + "|" + pin);
+    for (var i = 0; i < 2000; i++) h = weakHash(h + rec.salt);
+    return h === rec.hash;
+  }
+  var r = await hashPin(pin, rec.salt, rec.iter || 60000);
+  return r.hash === rec.hash;
+}
+function lockoutLeft() {
+  try { var t = +localStorage.getItem(LOCKOUT_KEY) || 0; return Math.max(0, t - Date.now()); } catch (e) { return 0; }
+}
+function digitsOnly(v) { return String(v || "").replace(/\D/g, "").slice(0, 8); }
+
+function showLock(mode) {
+  var el = document.getElementById("lock");
+  if (!el) { el = document.createElement("div"); el.id = "lock"; document.body.appendChild(el); }
+  el.setAttribute("data-mode", mode);
+  var isCreate = mode === "create";
+  el.innerHTML =
+    '<div class="lk-top"><div class="lk-dot"></div>' +
+      '<div class="lk-title">خزنة ' + escXml(S.settings.clinic || "كلاس دينت") + '</div>' +
+      '<div class="lk-sub">' + (isCreate
+        ? "أول مرة تفتح التطبيق. اختار باس كي من ٤ أرقام على الأقل واكتبه تاني للتأكيد.<br>الباس ده هيتطلب كل مرة تفتح التطبيق."
+        : "اكتب الباس كي عشان تدخل") + '</div></div>' +
+    '<input id="lockp1" class="lk-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">' +
+    (isCreate ? '<input id="lockp2" class="lk-input" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="•••• تاني">' : "") +
+    '<div class="lk-err" id="lockerr"></div>' +
+    '<button class="btn gold block" data-act="lockok">' + (isCreate ? "تفعيل القفل" : "دخول") + '</button>' +
+    (isCreate ? "" : '<button class="lk-forgot" data-act="lockforgot">نسيت الباس كي؟</button>');
+  var inp = document.getElementById("lockp1");
+  if (inp) {
+    inp.addEventListener("input", function () { this.value = digitsOnly(this.value); });
+    var inp2 = document.getElementById("lockp2");
+    if (inp2) inp2.addEventListener("input", function () { this.value = digitsOnly(this.value); });
+    if (!("ontouchstart" in window)) inp.focus();
+  }
+  document.body.style.overflow = "hidden";
+}
+function hideLock() {
+  var el = document.getElementById("lock");
+  if (el) el.remove();
+  document.body.style.overflow = "";
+}
+async function lockOk() {
+  var el = document.getElementById("lock"), err = document.getElementById("lockerr");
+  if (!el || !err) return;
+  var mode = el.getAttribute("data-mode");
+  var left = lockoutLeft();
+  if (left > 0) { err.textContent = "استنى " + Math.ceil(left / 1000) + " ثانية وحاول تاني"; return; }
+  if (mode === "create") {
+    var p1 = digitsOnly(document.getElementById("lockp1").value);
+    var p2 = digitsOnly(document.getElementById("lockp2").value);
+    if (p1.length < 4) { err.textContent = "الباس كي ٤ أرقام على الأقل"; return; }
+    if (p1 !== p2) { err.textContent = "الرقمين مش زي بعض، اكتبهم تاني"; return; }
+    var ok = await savePin(p1);
+    if (!ok) { err.textContent = "مش قادر أحفظ الباس كي على الجهاز"; return; }
+    hideLock(); render(); toast("تم تفعيل القفل");
+    return;
+  }
+  var pin = digitsOnly(document.getElementById("lockp1").value);
+  if (!pin) { err.textContent = "اكتب الباس كي"; return; }
+  var good = await verifyPin(pin);
+  if (!good) {
+    lockAttempts++;
+    if (lockAttempts >= 5) {
+      try { localStorage.setItem(LOCKOUT_KEY, String(Date.now() + 30000)); } catch (e) {}
+      lockAttempts = 0;
+      err.textContent = "محاولات كتير. استنى ٣٠ ثانية وحاول تاني";
+    } else err.textContent = "الباس كي غلط (" + lockAttempts + " من ٥)";
+    document.getElementById("lockp1").value = "";
+    return;
+  }
+  lockAttempts = 0;
+  hideLock(); render(); toast("أهلاً");
+}
+function forgotPin() {
+  openSheet({
+    title: "نسيت الباس كي", ok: "امسح البيانات وابدأ من جديد", danger: true,
+    html: '<div class="note">الباس كي متخزن مشفّر على الجهاز ومفيش طريقة نرجّعه.<br><br>' +
+      "الحل الوحيد إنك تمسح بيانات التطبيق كلها (الحركات والتقفيلات) وتبدأ من الأول بباس كي جديد. لو عندك نسخة JSON أو Excel، تقدر تستوردها بعد كده.</div>",
+    onOk: function () {
+      try { localStorage.removeItem(KEY); localStorage.removeItem(LOCK_KEY); localStorage.removeItem(LOCKOUT_KEY); } catch (e) {}
+      location.reload();
+    }
+  });
+}
+function changePin() {
+  openSheet({
+    title: "تغيير الباس كي", ok: "حفظ الباس الجديد",
+    html: '<div class="err"></div>' +
+      field("الباس الحالي", '<input id="cp_old" type="password" inputmode="numeric" maxlength="8" autocomplete="off">') +
+      field("الباس الجديد", '<input id="cp_new" type="password" inputmode="numeric" maxlength="8" autocomplete="off">', "٤ أرقام على الأقل") +
+      field("تأكيد الباس الجديد", '<input id="cp_new2" type="password" inputmode="numeric" maxlength="8" autocomplete="off">'),
+    onOk: async function (w) {
+      var oldPin = digitsOnly(w.querySelector("#cp_old").value);
+      var p1 = digitsOnly(w.querySelector("#cp_new").value);
+      var p2 = digitsOnly(w.querySelector("#cp_new2").value);
+      if (!(await verifyPin(oldPin))) { errBox(w, "الباس الحالي غلط"); return false; }
+      if (p1.length < 4) { errBox(w, "الباس الجديد ٤ أرقام على الأقل"); return false; }
+      if (p1 !== p2) { errBox(w, "الباس الجديد مش زي التأكيد"); return false; }
+      if (!(await savePin(p1))) { errBox(w, "مش قادر أحفظ الباس على الجهاز"); return false; }
+      toast("تم تغيير الباس كي");
+    }
+  });
+}
+function lockNow() { showLock("enter"); }
+
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000 && lockRec()) showLock("enter");
+  hiddenAt = 0;
+});
+
+if (lockRec()) showLock("enter"); else showLock("create");
+render();
+
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
